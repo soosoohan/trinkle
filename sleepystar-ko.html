@@ -1364,7 +1364,7 @@ if (newTriangles.length > 0 || formedPolygon) {
     }
 
     function updateTurnDisplay() {
-        const turnText = currentPlayer === 1 ? '사용자의 차례' : '트링키가 생각 중';
+        const turnText = currentPlayer === 1 ? '사용자의 차례' : 'AI가 생각 중';
         document.getElementById('currentTurn').textContent = turnText;
         document.getElementById('currentTurn').style.color = currentPlayer === 1 ? 'white' : 'pink';
         
@@ -1392,7 +1392,7 @@ if (newTriangles.length > 0 || formedPolygon) {
   const result = scores.player1 > scores.player2 ? 'win' : scores.player2 > scores.player1 ? 'lose' : 'draw';
   setTimeout(() => showEndOverlay({
     lang: 'ko', result,
-    scoreText: `나 ${scores.player1} : ${scores.player2} 트링키`
+    scoreText: `사용자 ${scores.player1} : ${scores.player2} AI`
   }), 500);
 }
 
