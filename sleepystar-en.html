@@ -341,7 +341,7 @@ border-radius: 0;
 
 }}
 @media (max-width: 480px) {  
-.back-button { top: max(30px, env(safe-area-inset-top) + 10px); left: 10px; width: 40px; height: 40px; font-size: 1.5em; }
+.back-button { width: 40px; height: 40px; font-size: 1.5em; }
 }    
 </style>
 <script src="end-screen.js"></script>
@@ -1048,8 +1048,7 @@ if (newTriangles.length > 0 || formedPolygon) {
     function findTriangleCompletingMoves(possibleMoves) {
         const triangleMoves = [];
 
-        console.log("🔍 삼각형 완성 기회 분석 시작...");
-
+      
         for (let move of possibleMoves) {
             // 실제로 유효한 삼각형이 완성되는지 정확히 시뮬레이션
             const validTriangles = simulateValidTrianglesFormed(move.point1, move.point2);
@@ -1069,7 +1068,6 @@ if (newTriangles.length > 0 || formedPolygon) {
             }
         }
 
-        console.log(`📊 총 ${triangleMoves.length}개의 삼각형 완성 수 발견`);
         return triangleMoves.sort((a, b) => b.triangleCount - a.triangleCount);
     }
 
@@ -1077,7 +1075,6 @@ if (newTriangles.length > 0 || formedPolygon) {
     function simulateValidTrianglesFormed(point1Id, point2Id) {
         const validTriangles = [];
         
-        console.log(`🧮 시뮬레이션: ${point1Id}-${point2Id} 연결시...`);
         
         for (let point of points) {
             if (point.id === point1Id || point.id === point2Id) continue;
@@ -1097,7 +1094,6 @@ if (newTriangles.length > 0 || formedPolygon) {
             if (hasLine1 && hasLine2) {
                 const triangle = [point1Id, point2Id, point.id].sort((a, b) => a - b);
                 
-                console.log(`   🔺 삼각형 후보: ${triangle.join('-')}`);
                 
                 // 이미 존재하는 삼각형인지 확인
                 const triangleExists = triangles.some(existingTriangle => {
@@ -1106,30 +1102,25 @@ if (newTriangles.length > 0 || formedPolygon) {
                 });
                 
                 if (triangleExists) {
-                    console.log(`      ❌ 이미 존재함`);
                     continue;
                 }
                 
                 // 삼각형 내부에 다른 요소가 있는지 확인
                 const hasInteriorElements = triangleHasInteriorElements(triangle);
                 if (hasInteriorElements) {
-                    console.log(`      ❌ 내부에 다른 요소 있음`);
                     continue;
                 }
                 
                 // 새로 그을 선분이 이 삼각형을 직접 완성하는지 확인
                 const isDirectTriangle = isTriangleDirectlyFormedByNewLine(triangle, point1Id, point2Id);
                 if (!isDirectTriangle) {
-                    console.log(`      ❌ 직접 완성이 아님`);
                     continue;
                 }
                 
-                console.log(`      ✅ 유효한 삼각형!`);
                 validTriangles.push(triangle);
             }
         }
         
-        console.log(`🧮 시뮬레이션 결과: ${validTriangles.length}개 유효한 삼각형`);
         return validTriangles;
     }
 
@@ -1292,7 +1283,6 @@ if (newTriangles.length > 0 || formedPolygon) {
             
             // 점 반지름(25px) 정도의 안전 거리 확보
             if (distance < 25) {
-                console.log(`⚠️ 선분이 점 ${point.id}를 너무 가깝게 지나감 (거리: ${distance.toFixed(1)}px)`);
                 return true;
             }
         }
@@ -1401,7 +1391,7 @@ if (newTriangles.length > 0 || formedPolygon) {
   const result = scores.player1 > scores.player2 ? 'win' : scores.player2 > scores.player1 ? 'lose' : 'draw';
   setTimeout(() => showEndOverlay({
     lang: 'en', result,
-    scoreText: `You ${scores.player1} : ${scores.player2} Trinky`
+    scoreText: `You ${scores.player1} : ${scores.player2} AI`
   }), 500);
 }
 
